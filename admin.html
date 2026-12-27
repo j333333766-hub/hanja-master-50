@@ -1,0 +1,120 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>한자 마스터 50 · 관리자</title>
+<style>
+:root{--bg:#f5f6f2;--ink:#24382e;--muted:#687b70;--green:#20584b;--light:#e6f2e9;--line:#dce5dd;--orange:#b85e2c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.5 system-ui,-apple-system,"Malgun Gothic",sans-serif;color:var(--ink)}h1,h2,h3,p{margin:0}h1{font-size:25px;letter-spacing:-.04em}h2{font-size:19px;letter-spacing:-.03em}header{background:#fff;border-bottom:1px solid var(--line);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}header>div{display:flex;align-items:center;gap:10px}.logo{background:var(--green);color:#fff;border-radius:10px;width:40px;height:40px;display:grid;place-items:center;font-size:25px}.muted{color:var(--muted);font-size:13px}.badge{border-radius:999px;padding:6px 12px;background:#edf0ec;font-size:13px;font-weight:750;white-space:nowrap}.badge.online{background:var(--light);color:#246b4a}.badge.offline{background:#f4e8da;color:#92542c}main{max-width:1240px;margin:auto;padding:24px 18px 50px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.panel,.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 15px #26382d08}.stat strong{display:block;font-size:32px;font-weight:850;color:var(--green);line-height:1.25;margin-top:7px}.main-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:15px;margin-top:16px;align-items:start}.section{margin-top:16px}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.live-q{display:flex;gap:16px;align-items:center;padding:12px;background:#edf4ee;border-radius:12px;margin:10px 0}.hanja{font-family:"Noto Serif CJK KR","Batang",serif}.live-char{font-size:62px;line-height:1.2;min-width:85px;text-align:center}.live-q strong{font-size:20px}.bar{height:9px;background:#e5ebe5;border-radius:10px;overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:#558e6f;transition:width .2s}.boards{display:grid;grid-template-columns:1fr 1fr;gap:10px}.board{aspect-ratio:1;background:linear-gradient(90deg,transparent calc(50% - .5px),#d3ddd4 50%,transparent calc(50% + .5px)),linear-gradient(transparent calc(50% - .5px),#d3ddd4 50%,transparent calc(50% + .5px)),#fff;border:1.5px solid #aabaad;border-radius:10px;overflow:hidden}.board canvas{display:block;width:100%;height:100%}.cap{text-align:center;color:var(--muted);font-size:13px;margin:5px 0}.tablewrap{overflow:auto;max-height:370px}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left;white-space:nowrap}th,td{padding:10px 9px;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--muted);background:#f7f9f6;position:sticky;top:0}td.hanja{font-size:24px}button{font:inherit;cursor:pointer;border:1px solid #d2ded3;background:#fff;color:var(--green);border-radius:9px;padding:9px 12px;font-weight:700}button.primary{background:var(--green);border-color:var(--green);color:white}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8ab8a2}.controls{display:flex;gap:8px;align-items:center;margin:12px 0}.controls>*{flex:1}.controls select{font:inherit;border:1px solid var(--line);border-radius:9px;padding:8px 5px;background:white}.range{width:100%;accent-color:var(--green)}.note{padding:10px 12px;border-radius:9px;background:#edf4ee;color:#3a6250;font-size:13px;margin-top:10px}.err{background:#fbe5e5;color:#972d2d;padding:12px;border-radius:10px;margin:12px 0}.pill{color:var(--green);background:var(--light);padding:3px 8px;border-radius:7px;font-weight:700}.pill.bad{color:#a23b3b;background:#fbe8e8}.hidden,[hidden]{display:none!important}.selected{background:#eef5ee}.empty{padding:20px 10px;color:var(--muted);text-align:center}.right{text-align:right}
+@media(max-width:830px){.main-grid{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}main{padding:15px 12px}header{padding:12px}.panel{padding:14px}h1{font-size:19px}.live-char{font-size:53px}.stat strong{font-size:28px}}
+</style></head><body>
+<header><div><span class="logo">漢</span><div><h1>한자 마스터 50 · 관리자</h1><p class="muted">학생 1명 전용 학습 모니터링</p></div></div><div id="adminHead" hidden><span id="status" class="badge">연결 확인 중</span><button id="signout">로그아웃</button></div></header>
+<section id="login" class="panel" style="max-width:420px;margin:70px auto;padding:28px"><h2>관리자 로그인</h2><p class="muted" style="margin:10px 0 16px">학습 현황과 필기 기록을 확인하려면 관리자 비밀번호를 입력하세요.</p><form id="loginForm"><label for="password" style="display:block;font-weight:700;font-size:14px;margin-bottom:6px">비밀번호</label><input id="password" type="password" inputmode="numeric" autocomplete="current-password" maxlength="40" required style="width:100%;border:1px solid #aabaad;border-radius:10px;padding:13px;font:inherit"><button id="loginButton" type="submit" class="primary" style="width:100%;margin-top:12px;padding:13px">관리자 화면 열기</button></form><p id="loginError" class="err" hidden></p></section><main id="dashboard" hidden><div id="error" class="err" hidden></div><section class="grid" aria-label="학습 통계">
+<div class="stat"><span class="muted">시험 응답</span><strong id="answers">—</strong></div>
+<div class="stat"><span class="muted">자동 채점 정답률</span><strong id="accuracy">—</strong></div>
+<div class="stat"><span class="muted">학습한 한자</span><strong id="studied">—</strong></div>
+<div class="stat"><span class="muted">저장된 필기</span><strong id="traceCount">—</strong></div>
+</section><div class="main-grid">
+<section class="panel"><div class="head"><h2>실시간 학습</h2><span class="muted" id="updated">—</span></div><p class="muted" id="activity">학생 접속을 기다리는 중</p><div class="live-q"><span class="hanja live-char" id="liveChar">—</span><div><strong id="liveMeaning">현재 학습 없음</strong><p class="muted" id="liveMode">—</p><p class="muted" id="liveExpected"></p></div></div><div class="bar"><i id="progress" style="width:0%"></i></div><p class="muted" id="progressText">—</p><div id="liveBoards" class="section" hidden><div class="boards"><div><div class="board"><canvas id="live0" width="400" height="400" aria-label="첫 번째 실시간 필기"></canvas></div><p id="liveCap0" class="cap">첫 번째 쓰기</p></div><div><div class="board"><canvas id="live1" width="400" height="400" aria-label="두 번째 실시간 필기"></canvas></div><p id="liveCap1" class="cap">두 번째 쓰기</p></div></div></div><p class="note">학생이 쓰는 획을 수 초 간격으로 업데이트합니다. 연결 상태에 따라 지연될 수 있어요.</p></section>
+<section class="panel"><div class="head"><h2>필기 기록 재생</h2><span class="muted" id="archiveInfo">기록을 선택하세요</span></div><div class="tablewrap"><table><thead><tr><th>시간</th><th>한자</th><th>자기 채점</th><th></th></tr></thead><tbody id="traceRows"><tr><td colspan="4" class="empty">저장된 필기 기록이 없습니다.</td></tr></tbody></table></div><div id="replay" hidden><div class="live-q"><span class="hanja live-char" id="replayChar"></span><div><strong id="replayMeaning"></strong><p class="muted" id="replayMeta"></p></div></div><div class="boards"><div><div class="board"><canvas id="replay0" width="400" height="400" aria-label="첫 번째 필기 재생"></canvas></div><p id="replayCap0" class="cap">첫 번째 쓰기</p></div><div><div class="board"><canvas id="replay1" width="400" height="400" aria-label="두 번째 필기 재생"></canvas></div><p id="replayCap1" class="cap">두 번째 쓰기</p></div></div><input id="seek" type="range" min="0" max="1" value="0" class="range" aria-label="재생 위치"><div class="controls"><button id="play" class="primary">▶ 재생</button><button id="reset">처음부터</button><select id="speed" aria-label="재생 속도"><option value="1">1배속</option><option value="2" selected>2배속</option><option value="4">4배속</option></select></div><p id="time" class="muted"></p><p class="note">저장된 필기 좌표와 획 순서를 재생합니다. 획순 자동 채점은 하지 않아요.</p></div></section>
+</div><section class="panel section"><div class="head"><h2>한자별 학습 기록</h2><button id="refresh">새로고침</button></div><div class="tablewrap"><table><thead><tr><th>한자</th><th>뜻·음</th><th>시험 정답/응답</th><th>쓰기 자기 채점</th><th>최근 결과</th></tr></thead><tbody id="wordRows"></tbody></table></div></section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const modes={home:'학습 메뉴',learn:'한자 익히기',flash:'암기 카드',choiceReading:'뜻·음 맞히기',choiceHanja:'한자 맞히기',typing:'주관식 시험',writing:'쓰기 연습',mock:'실전 모의고사',result:'학습 완료',stats:'학습 기록',settings:'설정',loading:'연결 중'};
+const fmt=t=>t?new Date(t).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'}):'—';
+
+const ADMIN_API='https://script.google.com/macros/s/AKfycbyuRqewADOSNz_q3n0RzNla-JyHeCe16p_NHVe7B5s2VglW1QOwAT6cez8rdMXMtaFhOQ/exec';
+let adminToken='',authGeneration=0,authExpires=0;
+const reqId=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+function adminForm(request){
+ return new Promise((resolve,reject)=>{
+  const frame=document.createElement('iframe'),form=document.createElement('form'),input=document.createElement('input');
+  frame.name='hanja-admin-'+request.requestId;frame.hidden=true;form.hidden=true;form.method='POST';form.action=ADMIN_API;form.target=frame.name;
+  input.type='hidden';input.name='rpc';input.value=JSON.stringify(request);form.append(input);
+  let timer;
+  function cleanup(){clearTimeout(timer);window.removeEventListener('message',receive);frame.remove();form.remove();}
+  function receive(e){let host;try{host=new URL(e.origin).hostname}catch{return}if(!(host==='script.google.com'||host==='script.googleusercontent.com'||host.endsWith('-script.googleusercontent.com')))return;
+   const m=e.data;if(!m||m.channel!=='hanja-admin-rpc'||m.requestId!==request.requestId)return;cleanup();m.ok?resolve(m.data):reject(new Error(m.error));}
+  window.addEventListener('message',receive);timer=setTimeout(()=>{cleanup();reject(new Error('관리자 서버에 연결하지 못했습니다.'));},25000);
+  document.body.append(frame,form);form.submit();
+ });
+}
+async function api(action,payload={},token=adminToken){
+ const request={action,payload,token,requestId:reqId()},controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+ let response;
+ try{const r=await fetch(ADMIN_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(request),credentials:'omit',signal:controller.signal,redirect:'follow'});if(!r.ok)throw Error('연결 실패');response=await r.json();if(response.channel!=='hanja-admin-rpc'||response.requestId!==request.requestId)throw Error('응답 확인 실패');}
+ catch(e){return adminForm(request);}finally{clearTimeout(timer);}
+ if(!response.ok)throw new Error(response.error);return response.data;
+}
+async function rpc(fn,...a){
+ if(!adminToken)throw new Error('ADMIN_AUTH');
+ const gen=authGeneration;
+ try{const d=await api(fn,fn==='getAdminTrace'?{id:a[0]}:{});if(gen!==authGeneration||!adminToken)throw Error('ADMIN_AUTH');return d;}
+ catch(e){if(gen===authGeneration&&String(e.message)==='ADMIN_AUTH')resetLogin('로그인이 만료되었어요. 다시 로그인해 주세요.');throw e;}
+}
+function resetLogin(message=''){
+ authGeneration++;adminToken='';authExpires=0;stopPlay();record=null;selected='';$('replay').hidden=true;
+ $('dashboard').hidden=true;$('adminHead').hidden=true;$('login').hidden=false;$('password').value='';
+ $('traceRows').innerHTML='';$('wordRows').innerHTML='';
+ ['answers','accuracy','studied','traceCount','liveChar','liveMeaning','liveMode','updated','activity','progressText','liveExpected','replayChar','replayMeaning','replayMeta'].forEach(id=>$(id).textContent='—');
+ ['live0','live1','replay0','replay1'].forEach(id=>draw(id,[]));$('progress').style.width='0%';
+ $('loginError').hidden=!message;$('loginError').textContent=message;
+}
+async function login(e){
+ e.preventDefault();const pass=$('password').value;const btn=$('loginButton');btn.disabled=true;btn.textContent='인증 중…';$('loginError').hidden=true;
+ try{const d=await api('login',{password:pass},'');adminToken=d.token;authExpires=d.expires;authGeneration++;$('password').value='';$('login').hidden=true;$('dashboard').hidden=false;$('adminHead').hidden=false;$('error').hidden=true;refreshLive();refreshSummary();}
+ catch(e){const msg={ADMIN_BAD_PASSWORD:'비밀번호가 올바르지 않습니다.',ADMIN_RATE_LIMIT:'비밀번호 입력에 여러 번 실패했습니다. 15분 후 다시 시도하세요.',ADMIN_SERVER_ERROR:'관리자 서버를 확인해 주세요.'}[e.message]||'연결하지 못했습니다. 잠시 후 다시 시도해 주세요.';$('loginError').textContent=msg;$('loginError').hidden=false;}
+ finally{btn.disabled=false;btn.textContent='관리자 화면 열기';}
+}
+$('loginForm').addEventListener('submit',login);
+$('signout').onclick=()=>{const token=adminToken;resetLogin();if(token)api('logout',{},token).catch(()=>{});};
+
+let liveBusy=false,summaryBusy=false,record=null,replayPos=0,replayDuration=1,playing=false,frame=0,lastFrame=0,selected='',expectedChar='';
+function error(e){$('error').hidden=false;$('error').textContent='관리자 데이터를 불러오지 못했습니다. '+(e?.message||e);}
+function draw(id,strokes,until=Infinity){
+ const c=$(id),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.strokeStyle='#20584b';ctx.fillStyle='#20584b';ctx.lineWidth=7;ctx.lineCap='round';ctx.lineJoin='round';
+ const xy=p=>[p[0]/1000*c.width,p[1]/1000*c.height];
+ for(const s of strokes||[]){const pts=s.filter(p=>p[2]<=until);if(!pts.length)continue;ctx.beginPath();ctx.arc(...xy(pts[0]),3.5,0,Math.PI*2);ctx.fill();if(pts.length>1){ctx.beginPath();ctx.moveTo(...xy(pts[0]));for(const p of pts.slice(1))ctx.lineTo(...xy(p));ctx.stroke();}}
+}
+async function expectedCount(char){
+ if(!char||char===expectedChar)return;expectedChar=char;$('liveExpected').textContent='';
+ try{const r=await fetch('https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/'+encodeURIComponent(char)+'.json',{credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)return;const d=await r.json();if(expectedChar===char&&Array.isArray(d.strokes))$('liveExpected').textContent='모범 획수: '+d.strokes.length+'획 (중국 한자 기준)';}catch{}
+}
+async function refreshLive(){
+ if(!adminToken||liveBusy)return;liveBusy=true;
+ try{
+  const d=await rpc('getLiveMonitor');$('status').textContent=d.online?'학생 접속 중':'접속 대기 / 연결 끊김';$('status').className='badge '+(d.online?'online':'offline');
+  $('updated').textContent=d.updated?'수신 '+fmt(d.updated):'수신 기록 없음';
+  const x=d.live||{},view=x.view||'home',label=modes[x.mode]||modes[view]||'학습 메뉴';
+  $('activity').textContent=d.online?'현재 '+label+' 진행 중':d.updated?'마지막 학습 상태':'학생 접속을 기다리는 중';
+  $('liveChar').textContent=d.word?.char||'—';$('liveMeaning').textContent=d.word?.reading||label;
+  $('liveMode').textContent=x.checked?'답안 확인':label;
+  $('progress').style.width=(x.total?Math.round(x.index/x.total*100):0)+'%';
+  $('progressText').textContent=x.total?x.index+' / '+x.total+'자':'학습 범위 선택 전';
+  $('liveBoards').hidden=!(view==='quiz'&&x.mode==='writing');
+  if(!$('liveBoards').hidden){for(let i=0;i<2;i++){const box=x.trace?.[i]||[];draw('live'+i,box);$('liveCap'+i).textContent=(i+1)+'번째 쓰기 · '+box.length+'획';}expectedCount(d.word?.char);}
+  else{expectedChar='';$('liveExpected').textContent='';}
+  $('error').hidden=true;
+ }catch(e){if(adminToken)error(e);}finally{liveBusy=false;}
+}
+async function refreshSummary(){
+ if(!adminToken||summaryBusy)return;summaryBusy=true;
+ try{
+  const d=await rpc('getAdminSummary');$('answers').textContent=d.answers+'건';$('accuracy').textContent=d.answers?d.accuracy+'%':'—';$('studied').textContent=d.studied+'자';$('traceCount').textContent=d.traceCount+'건';
+  $('traceRows').innerHTML=d.traces.length?d.traces.map(t=>'<tr'+(t.id===selected?' class="selected"':'')+'><td>'+esc(fmt(t.date))+'</td><td class="hanja">'+esc(t.char)+'</td><td><span class="pill'+(t.ok?'':' bad')+'">'+(t.ok?'잘 썼어요':'다시 연습')+'</span></td><td><button data-id="'+esc(t.id)+'">재생</button></td></tr>').join(''):'<tr><td colspan="4" class="empty">저장된 필기 기록이 없습니다.</td></tr>';
+  $('wordRows').innerHTML=d.words.map(w=>'<tr><td class="hanja">'+esc(w.char)+'</td><td>'+esc(w.reading)+'</td><td>'+w.correct+' / '+w.total+'</td><td>'+w.selfCorrect+' / '+w.selfTotal+'</td><td>'+(w.last===null?'—':w.last?'<span class="pill">정답</span>':'<span class="pill bad">오답</span>')+'</td></tr>').join('');
+ }catch(e){if(adminToken)error(e);}finally{summaryBusy=false;}
+}
+function stopPlay(){playing=false;cancelAnimationFrame(frame);$('play').textContent='▶ 재생';}
+function showReplay(t){if(!record)return;replayPos=Math.min(replayDuration,Math.max(0,t));$('seek').value=replayPos;for(let i=0;i<2;i++)draw('replay'+i,record.trace[i],replayPos);$('time').textContent=(replayPos/1000).toFixed(1)+'초 / '+(replayDuration/1000).toFixed(1)+'초';}
+async function openTrace(id){
+ stopPlay();selected=id;
+ try{const d=await rpc('getAdminTrace',id);if(selected!==id)return;record=d;const points=d.trace.flat(2);const offset=Math.min(...points.map(p=>p[2]));if(Number.isFinite(offset))d.trace=d.trace.map(b=>b.map(s=>s.map(p=>[p[0],p[1],p[2]-offset])));
+ replayDuration=Math.max(1,...d.trace.flat(2).map(p=>p[2]));$('seek').max=replayDuration;$('replay').hidden=false;$('replayChar').textContent=d.char;$('replayMeaning').textContent=d.reading;$('replayMeta').textContent=fmt(d.date)+' · '+(d.ok?'잘 썼어요':'다시 연습');$('archiveInfo').textContent=d.char+' 필기';
+ for(let i=0;i<2;i++)$('replayCap'+i).textContent=(i+1)+'번째 쓰기 · '+d.trace[i].length+'획';showReplay(0);refreshSummary();
+ }catch(e){error(e);}
+}
+$('traceRows').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)openTrace(b.dataset.id);});
+$('seek').addEventListener('input',e=>{stopPlay();showReplay(Number(e.target.value));});$('reset').onclick=()=>{stopPlay();showReplay(0);};
+$('play').onclick=()=>{if(!record)return;if(playing){stopPlay();return;}if(replayPos>=replayDuration)showReplay(0);playing=true;lastFrame=performance.now();$('play').textContent='⏸ 일시정지';function step(now){if(!playing)return;showReplay(replayPos+(now-lastFrame)*Number($('speed').value));lastFrame=now;if(replayPos>=replayDuration){stopPlay();return;}frame=requestAnimationFrame(step);}frame=requestAnimationFrame(step);};
+$('refresh').onclick=()=>{refreshLive();refreshSummary();};
+setInterval(()=>{if(adminToken&&Date.now()>=authExpires)resetLogin('로그인이 만료되었어요. 다시 로그인해 주세요.');else refreshLive();},4000);setInterval(refreshSummary,14000);
+</script></body></html>
