@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>한자 마스터 50</title>
+<style>
+:root{--bg:#f5f5ef;--paper:#fff;--ink:#22332e;--muted:#697970;--green:#20584b;--green2:#e5f0e9;--line:#dfe5dc;--orange:#bd6c3c;--bad:#b33939;--shadow:0 5px 20px #243d3110}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:16px;line-height:1.5}button,input,select{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8ab8a2;outline-offset:2px}button:disabled{opacity:.5;cursor:default}a{color:var(--green)}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4.1vw,37px);letter-spacing:-.045em;line-height:1.22}h2{font-size:22px;letter-spacing:-.035em}h3{font-size:17px;letter-spacing:-.025em}.muted{color:var(--muted);font-size:14px}.mini{font-size:12px;color:var(--muted)}.hanja{font-family:"Noto Serif CJK KR","Batang","Hiragino Mincho ProN","Songti SC",serif;font-weight:500;line-height:1.12}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.bar{max-width:1030px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;color:var(--ink);font-weight:800;font-size:19px;letter-spacing:-.055em}.logo{width:38px;height:38px;display:grid;place-items:center;background:var(--green);color:white;border-radius:10px;font-size:24px;font-family:serif}.bar nav{display:flex;gap:5px}.nav-btn{border:0;background:none;border-radius:9px;padding:9px 11px;color:var(--muted);font-weight:700;font-size:14px}.nav-btn.active{background:var(--green2);color:var(--green)}
+main{max-width:1030px;margin:auto;padding:26px 22px 45px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}.panel+ .panel{margin-top:15px}.hero{background:var(--green);color:white;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;padding:27px 30px;border-radius:23px;position:relative;overflow:hidden}.hero .muted{color:#d4e6dc}.hero p{margin-top:10px}.seal{font-family:serif;font-size:clamp(54px,10vw,94px);line-height:1;letter-spacing:-.1em;color:#bfdfc9;opacity:.75;white-space:nowrap}.hero-progress{display:flex;align-items:center;gap:12px;margin-top:23px}.hero-progress .meter{background:#ffffff27;max-width:330px}.hero-progress .meter i{background:#b9e1bc}.meter{height:9px;flex:1;background:#e5ebe4;border-radius:20px;overflow:hidden}.meter i{display:block;height:100%;background:#459268;border-radius:20px;transition:width .18s}.hero .small{font-size:13px;font-weight:700;white-space:nowrap}.section{margin-top:24px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}.chiprow{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--line);color:var(--ink);background:#fff;border-radius:11px;padding:10px 15px;font-weight:700}.chip.active{background:var(--green);color:white;border-color:var(--green)}.range-panel{padding:18px}.range-sub{margin-top:10px}.range-hanja{font-size:15px;letter-spacing:.14em;overflow-wrap:anywhere;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.mode{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:17px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;padding:20px;gap:8px;box-shadow:var(--shadow);transition:transform .16s,border-color .16s}.mode:hover{border-color:#85ad96;transform:translateY(-2px)}.mode-mark{width:45px;height:45px;background:var(--green2);color:var(--green);display:grid;place-items:center;border-radius:12px;font-size:23px;font-weight:800;margin-bottom:2px}.mode strong{font-size:18px;letter-spacing:-.035em}.mode .muted{line-height:1.4}.mode.primary .mode-mark{background:#f4e7d9;color:#92542c}.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px}.stat .big{font-size:30px;font-weight:850;color:var(--green);letter-spacing:-.04em}.btn{border:1px solid transparent;border-radius:12px;background:var(--green);color:#fff;font-weight:750;padding:12px 17px;min-height:47px}.btn.secondary{background:#fff;color:var(--green);border-color:var(--line)}.btn.ghost{background:none;color:var(--green);border-color:transparent}.btn.danger{background:#fbeaea;color:var(--bad)}.btn.full{width:100%}.buttons{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.buttons>*{flex:1}.error{padding:12px 14px;border:1px solid #f0c6c6;border-radius:11px;background:#fff1f1;color:#a12a2a}.info{background:#eef3eb;padding:11px 13px;border-radius:11px;color:#3a624e;font-size:14px}.warning{background:#fff2e1;border-radius:11px;padding:12px;color:#875421;font-size:14px}.screen{max-width:675px;margin:0 auto}.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.close{border:0;background:transparent;color:var(--muted);padding:8px;font-weight:700}.quizhead{display:flex;align-items:center;gap:12px;margin:0 0 15px}.quizhead span{font-size:14px;font-weight:700;color:var(--muted);white-space:nowrap}.question{text-align:center;padding:19px 15px 27px}.question .hanja{font-size:clamp(87px,20vw,140px);margin-top:15px}.question .reading{font-size:clamp(35px,8vw,55px);font-weight:800;margin-top:18px;letter-spacing:-.04em}.question .qhint{font-size:14px;color:var(--muted);font-weight:650}.choicegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-weight:700;font-size:20px;min-height:65px;padding:12px;display:flex;align-items:center;text-align:left;gap:10px}.choice .num{color:var(--muted);font-size:13px;background:var(--bg);border-radius:8px;width:25px;height:25px;display:grid;place-items:center;flex:0 0 25px}.choice.bigchoice .hanja{font-size:42px;flex:1;text-align:center}.choice.selected{border-color:var(--green);background:var(--green2)}.choice.good{border-color:#3c9660;background:#ebf7ec}.choice.bad{border-color:#c85959;background:#fff0f0}.choice:disabled{opacity:1;cursor:default}.answer-form{display:grid;grid-template-columns:2fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-weight:700;color:var(--muted);font-size:13px}.field input{width:100%;border:1.5px solid var(--line);border-radius:11px;min-height:51px;padding:12px;background:white;color:var(--ink)}.answer-note{margin-top:14px;min-height:0}.correct{color:#257046;background:#e8f4e9;padding:12px 14px;border-radius:11px;font-weight:700}.incorrect{color:var(--bad);background:#fcecec;padding:12px 14px;border-radius:11px;font-weight:700}.quiz-actions{margin-top:16px}.wordgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.wordtile{background:white;border:1px solid var(--line);border-radius:13px;text-align:center;padding:12px 5px;color:var(--ink)}.wordtile .hanja{font-size:44px}.wordtile .meaning{font-size:14px;font-weight:700;margin-top:10px;overflow-wrap:anywhere}.wordtile .mini{display:block;margin-top:4px}.flash{width:100%;border:1px solid var(--line);border-radius:20px;min-height:275px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;color:var(--ink);padding:20px;gap:10px;box-shadow:var(--shadow)}.flash .hanja{font-size:112px}.flash .reading{font-size:38px;font-weight:800}.flash-controls{margin-top:14px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.writing-board{display:grid;grid-template-columns:1fr 1fr;gap:13px}.writebox{position:relative;background:#fff;border:1.5px solid #9fada1;border-radius:8px;overflow:hidden;aspect-ratio:1;isolation:isolate}.writebox::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent calc(50% - .5px),#c3cfc3 50%,transparent calc(50% + .5px)),linear-gradient(transparent calc(50% - .5px),#c3cfc3 50%,transparent calc(50% + .5px));}.guide-char{position:absolute;inset:0;display:grid;place-items:center;color:#dbe3d9;font-size:clamp(69px,16vw,136px);pointer-events:none;z-index:-1}.writebox canvas{display:block;width:100%;height:100%;touch-action:none;position:relative}.writecap{text-align:center;margin-top:5px;color:var(--muted);font-size:13px;font-weight:600}.write-tools{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.write-tools .btn{flex:1;white-space:nowrap;font-size:14px}.reveal{display:flex;align-items:center;justify-content:center;gap:15px;background:#edf4eb;border-radius:11px;padding:10px 12px;margin-top:12px}.reveal .hanja{font-size:64px}.resulttop{text-align:center;padding:16px 0 23px}.score{font-size:76px;font-weight:900;letter-spacing:-.07em;line-height:1;color:var(--green);margin:15px 0 10px}.resultlist,.history{display:flex;flex-direction:column;gap:7px}.resultrow{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:11px;background:white}.resultrow .hanja{font-size:35px;text-align:center}.resultrow .mark{font-weight:800;font-size:21px}.resultrow .mark.ok{color:#257046}.resultrow .mark.no{color:var(--bad)}.recordrow{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;gap:12px}.recordrow:last-child{border:0}.tag{border-radius:8px;background:var(--green2);color:var(--green);padding:4px 8px;font-weight:750;font-size:12px}.tag.wrong{background:#fbe9e9;color:var(--bad)}.loader{min-height:330px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:13px;text-align:center}.spinner{width:35px;height:35px;border:3px solid #dce6dd;border-top-color:var(--green);border-radius:50%;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.profile-code{font-family:monospace;overflow-wrap:anywhere;user-select:all;background:#f4f5f0;border:1px solid var(--line);border-radius:10px;padding:13px;font-size:15px}.settings{max-width:680px;margin:auto}.stacked{display:flex;flex-direction:column;gap:13px}.hidden,[hidden]{display:none!important}.checkboxline{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:14px}.checkboxline input{accent-color:var(--green);width:18px;height:18px}
+@media(max-width:700px){.bar{padding:10px 14px}.brand{font-size:17px}.logo{width:34px;height:34px;font-size:21px}.nav-btn{padding:8px;font-size:13px}main{padding:17px 14px 32px}.hero{padding:22px 20px;gap:10px}.hero .seal{font-size:57px}.hero-progress{margin-top:17px}.panel{padding:16px;border-radius:17px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.mode{padding:15px;gap:6px}.mode strong{font-size:16px}.mode .muted{font-size:13px}.mode-mark{width:37px;height:37px;font-size:19px}.section{margin-top:20px}.wordgrid{grid-template-columns:repeat(3,1fr)}.stat{padding:12px}.stat .big{font-size:25px}.chip{padding:9px 12px}.choicegrid{grid-template-columns:1fr}.choice.bigchoice{min-height:64px}.choicegrid.hanja-choices{grid-template-columns:1fr 1fr}.choice{font-size:18px;min-height:58px}.question{padding:14px 10px 23px}.writing-board{gap:8px}.flash{min-height:260px}.answer-form{grid-template-columns:1fr 1fr}.score{font-size:66px}}
+@media(max-width:370px){.brand span:last-child{font-size:15px}.bar{padding:10px}.nav-btn{font-size:12px;padding:6px}.hero .seal{display:none}.hero{grid-template-columns:1fr}.mode{padding:12px}.wordgrid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="bar"><button class="brand" data-action="home"><span class="logo">漢</span><span>한자 마스터 50</span></button><nav aria-label="주 메뉴"><button class="nav-btn active" data-action="home">학습</button><button class="nav-btn" data-action="stats">기록</button><button class="nav-btn" data-action="settings">설정</button></nav></div></header>
+<main id="app" aria-live="polite"><div class="loader"><div class="spinner"></div><p>학습 목록을 불러오고 있어요.</p></div></main>
+<script>
+'use strict';
+const app=document.getElementById('app');
+const modeInfo={
+ learn:['字','한자 익히기','뜻과 음을 한눈에 확인'],flash:['翻','암기 카드','카드를 뒤집어 기억하기'],
+ choiceReading:['뜻','뜻·음 맞히기','한자를 보고 뜻과 음 선택'],choiceHanja:['漢','한자 맞히기','뜻과 음을 보고 한자 선택'],
+ typing:['✎','주관식 시험','뜻과 음을 직접 입력'],writing:['筆','쓰기 연습','한자를 두 번 쓰고 확인'],
+ mock:['✓','실전 모의고사','객관식·주관식 혼합 시험']
+};
+const modeName=m=>modeInfo[m]?.[1]||m;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const percent=(a,b)=>b?Math.round(a/b*100):0;
+const normal=s=>String(s??'').normalize('NFKC').replace(/\s+/g,'').trim();
+const accept=(value,word,alts)=>[word,...(alts||[])].some(x=>normal(x)===normal(value));
+const randomId=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+const getStore=k=>{try{return localStorage.getItem(k)}catch{return null}};
+const setStore=(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}};
+const delStore=k=>{try{localStorage.removeItem(k)}catch{}};
+let profile=getStore('hanja.profile');
+if(!/^[a-f0-9]{32}$/.test(profile||'')){profile=randomId();setStore('hanja.profile',profile);}
+let words=[],stats={words:{},history:[]},range='all',random=true,view='loading',session=null,flash=null,ready=false,saving=false,loadToken=0;
+let inMemoryPending=null;
+const pendingKey=()=> 'hanja.pending.'+profile;
+function pending(){if(inMemoryPending)return inMemoryPending;try{return JSON.parse(getStore(pendingKey())||'null')}catch{return null}}
+const API_URL='https://script.google.com/macros/s/AKfycbx4O6z--ar6UmE-I0KH5dmnJoNaBf6DPcvlFpQ43GpogSfxvPaazh6pY5ExlV_ijDR1/exec';
+function formRPC(request){
+ return new Promise((resolve,reject)=>{
+   const frame=document.createElement('iframe'),form=document.createElement('form'),input=document.createElement('input');
+   frame.name='hanja-rpc-'+request.requestId;
+   frame.hidden=true;frame.title='학습 기록 연결';form.hidden=true;form.method='POST';form.action=API_URL;form.target=frame.name;
+   input.type='hidden';input.name='rpc';input.value=JSON.stringify(request);form.append(input);
+   let timeout;
+   const cleanup=()=>{clearTimeout(timeout);window.removeEventListener('message',receive);form.remove();frame.remove();};
+   const receive=e=>{
+     let host;try{host=new URL(e.origin).hostname}catch{return}
+     if(!(host==='script.google.com'||host==='script.googleusercontent.com'||host.endsWith('-script.googleusercontent.com')))return;
+     const m=e.data;if(!m||m.channel!=='hanja-rpc'||m.requestId!==request.requestId)return;
+     cleanup();m.ok?resolve(m.data):reject(new Error(m.error||'학습 기록 연결에 실패했어요.'));
+   };
+   window.addEventListener('message',receive);
+   timeout=setTimeout(()=>{cleanup();reject(new Error('구글 학습 서버 응답을 받지 못했어요. 잠시 후 다시 연결해 주세요.'));},25000);
+   document.body.append(frame,form);form.submit();
+ });
+}
+async function rpc(name,...args){
+ if(window.google?.script?.run){
+   return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(e=>reject(new Error(e.message||String(e))))[name](...args));
+ }
+ const request={action:name,profile:args[0],payload:args[1],requestId:randomId()};
+ const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);
+ let message;
+ try{
+   const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(request),credentials:'omit',redirect:'follow',signal:controller.signal});
+   if(!response.ok)throw new Error('HTTP '+response.status);
+   message=await response.json();
+   if(message.channel!=='hanja-rpc'||message.requestId!==request.requestId)throw new Error('응답 확인 실패');
+ }catch(err){return formRPC(request);}finally{clearTimeout(timer);}
+ if(!message.ok)throw new Error(message.error||'학습 기록 연결에 실패했어요.');
+ return message.data;
+}
+function page(name,html){view=name;app.innerHTML=html;document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.action===(name==='stats'?'stats':name==='settings'?'settings':'home')));window.scrollTo(0,0);}
+function button(label,act,cls='',extra=''){return '<button class="btn '+cls+'" data-action="'+act+'" '+extra+'>'+esc(label)+'</button>'}
+function shuffle(xs){let a=xs.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function wrongWords(){return words.filter(w=>stats.words[w.id]?.lastCorrect===false||stats.words[w.id]?.lastSelfCorrect===false)}
+function scope(){return range==='all'?words:range==='wrong'?wrongWords():words.filter(w=>w.stage===range);}
+function stages(){return [...new Set(words.map(w=>w.stage))].sort((a,b)=>a.localeCompare(b,'ko',{numeric:true}));}
+function counts(){const tried=words.filter(w=>stats.words[w.id]?.attempts>0); const good=tried.filter(w=>stats.words[w.id]?.lastCorrect===true);
+ const seen=words.filter(w=>stats.words[w.id]?.attempts>0||stats.words[w.id]?.selfAttempts>0);
+ const all=words.map(w=>stats.words[w.id]||{});return {tried:tried.length,good:good.length,seen:seen.length,wrong:wrongWords().length,total:all.reduce((n,s)=>n+(s.attempts||0),0),correct:all.reduce((n,s)=>n+(s.correct||0),0)};}
+async function load(){
+ const token=++loadToken;ready=false;
+ page('loading','<div class="loader"><div class="spinner"></div><p>한자 목록을 불러오고 있어요.</p></div>');
+ try{const data=await rpc('getAppData',profile);if(token!==loadToken)return;words=data.words;stats=data.stats;ready=true;home();}
+ catch(e){if(token!==loadToken)return;page('loading','<div class="panel stacked"><h2>연결할 수 없어요</h2><p class="error">'+esc(e.message)+'</p>'+button('다시 연결','load')+'</div>');}
+}
+function home(){
+ if(!ready)return load();
+ const c=counts(),ws=scope(),hasPending=pending();
+ const chips=[['all','전체 '+words.length+'자'],...stages().map(s=>[s,s+'단계']),['wrong','오답 '+c.wrong+'자']];
+ const cards=Object.entries(modeInfo).map(([id,[icon,title,desc]])=>'<button class="mode '+(id==='mock'?'primary':'')+'" data-action="start" data-mode="'+id+'" '+(!ws.length?'disabled':'')+'><span class="mode-mark">'+esc(icon)+'</span><strong>'+esc(title)+'</strong><span class="muted">'+esc(desc)+'</span></button>').join('');
+ page('home','<div class="hero"><div><h1>한 글자씩<br>차근차근 익혀요.</h1><p class="muted">시험 범위에 맞춰 읽고, 쓰고, 확인해요.</p><div class="hero-progress"><div class="meter"><i style="width:'+percent(c.good,words.length)+'%"></i></div><span class="small">최근 정답 '+c.good+' / '+words.length+'자</span></div></div><div class="seal" aria-hidden="true">學習</div></div>'+
+ (hasPending?'<div class="warning section">저장되지 않은 학습 기록이 있어요. '+button('저장 재시도','retry','secondary')+'</div>':'')+
+ '<section class="section"><div class="section-title"><h2>오늘의 시험 범위</h2><label class="checkboxline"><input type="checkbox" id="random" '+(random?'checked':'')+'>무작위 순서</label></div><div class="panel range-panel"><div class="chiprow">'+chips.map(([value,label])=>'<button class="chip '+(range===value?'active':'')+'" data-action="range" data-value="'+esc(value)+'">'+esc(label)+'</button>').join('')+'</div><div class="range-sub"><b>'+ws.length+'자 선택</b> <span class="range-hanja">'+esc(range==='all'?'':ws.map(w=>w.char).join(' '))+'</span></div></div></section>'+
+ '<section class="section"><div class="section-title"><h2>어떻게 공부할까요?</h2></div><div class="grid">'+cards+'</div></section>'+
+ '<section class="section"><div class="section-title"><h2>나의 학습 현황</h2><button class="close" data-action="stats">기록 보기 →</button></div><div class="stats-grid"><div class="stat"><span class="muted">자동 채점 정답률</span><div class="big">'+percent(c.correct,c.total)+'%</div></div><div class="stat"><span class="muted">응시·쓰기 한자</span><div class="big">'+c.seen+'자</div></div><div class="stat"><span class="muted">오답 한자</span><div class="big">'+c.wrong+'자</div></div></div></section>');
+}
+function learn(){
+ const ws=scope();
+ page('learn','<div class="section-title"><h2>한자 익히기 · '+ws.length+'자</h2>'+button('돌아가기','home','secondary')+'</div><div class="wordgrid">'+ws.map(w=>'<div class="wordtile"><div class="hanja">'+esc(w.char)+'</div><div class="meaning">'+esc(w.meaning+' '+w.sound)+'</div><span class="mini">'+esc(w.stage)+'단계</span></div>').join('')+'</div><div class="section">'+button('암기 카드 시작','start','full','data-mode="flash"')+'</div>');
+}
+function start(mode,selected=null){
+ if(!ready)return;
+ const ws=selected||scope();
+ if(!ws.length)return;
+ if(mode==='learn')return learn();
+ if(mode==='flash'){flash={words:random?shuffle(ws):ws.slice(),idx:0,flipped:false};return flashPage();}
+ if(pending()){alert('이전 시험 기록을 먼저 저장해 주세요.');return home();}
+ let list=random?shuffle(ws):ws.slice();
+ if(list.length>500){alert('한 번에 최대 500자까지 시험을 볼 수 있어요. 범위를 나누어 주세요.');return;}
+ session={id:randomId(),mode,questions:list.map((w,i)=>{
+  const kind=mode==='mock'?['choiceReading','choiceHanja','typing'][i%3]:mode;
+  const distractors=shuffle(words.filter(o=>o.id!==w.id&&(kind!=='choiceReading'||o.meaning+' '+o.sound!==w.meaning+' '+w.sound))).slice(0,3);
+  return {w,kind,options:shuffle([w,...distractors])};
+ }),idx:0,answers:[],choice:null,checked:false,saved:false,saveMessage:'',revealed:false};
+ quizPage();
+}
+function flashPage(){
+ const f=flash,w=f.words[f.idx];
+ page('flash','<div class="screen"><div class="topline"><h2>암기 카드</h2><button class="close" data-action="home">종료</button></div><div class="quizhead"><div class="meter"><i style="width:'+percent(f.idx+1,f.words.length)+'%"></i></div><span>'+(f.idx+1)+' / '+f.words.length+'</span></div><button class="flash" data-action="flip"><span class="mini">'+(f.flipped?'뜻과 음':'한자를 보고 뜻과 음을 떠올려요')+'</span><span class="hanja">'+esc(w.char)+'</span>'+(f.flipped?'<span class="reading">'+esc(w.meaning+' '+w.sound)+'</span>':'<span class="muted">카드를 눌러 정답 보기</span>')+'</button><div class="flash-controls">'+button('← 이전','flashPrev','secondary',f.idx===0?'disabled':'')+button('뒤집기','flip','secondary')+button(f.idx===f.words.length-1?'완료':'다음 →','flashNext')+'</div></div>');
+}
+function question(){return session.questions[session.idx];}
+function quizPage(){
+ if(!session)return home();
+ const q=question(),w=q.w,wr=q.kind==='writing',typing=q.kind==='typing',reverse=q.kind==='choiceHanja',mock=session.mode==='mock';
+ let body='';
+ if(wr){
+   body='<div class="question"><p class="qhint">뜻과 음을 보고 한자를 두 번 써 보세요.</p><div class="reading">'+esc(w.meaning+' '+w.sound)+'</div></div><div class="writing-board">'+[0,1].map(i=>'<div><div class="writebox"><div class="guide-char hanja" hidden>'+esc(w.char)+'</div><canvas data-canvas="'+i+'" aria-label="'+(i+1)+'번째 한자 필기 칸"></canvas></div><p class="writecap">'+(i+1)+'번째 쓰기</p></div>').join('')+'</div><div class="write-tools">'+button('다시 쓰기','clearWriting','secondary')+button('연한 글자 보기','guide','secondary')+'</div><div id="write-warning" class="warning" hidden>두 칸에 한 번씩 써 본 뒤 정답을 확인해 주세요.</div><div id="write-reveal" hidden><div class="reveal"><span class="hanja">'+esc(w.char)+'</span><div><b>'+esc(w.meaning+' '+w.sound)+'</b><p class="muted">내가 쓴 두 글자를 비교해요.</p></div></div><div class="quiz-actions buttons">'+button('다시 연습','writeWrong','secondary')+button('잘 썼어요','writeRight')+'</div></div><div id="write-check" class="quiz-actions">'+button('다 썼어요 · 정답 확인','revealWriting','full')+'</div><p class="mini" style="margin-top:10px">쓰기는 자동 인식이 아닌 자기 채점 방식입니다.</p>';
+ }else{
+   body='<div class="question"><p class="qhint">'+(typing?'한자의 뜻과 음을 각각 입력하세요.':reverse?'뜻과 음에 해당하는 한자는?':'이 한자의 뜻과 음은?')+'</p><div class="'+(reverse?'reading':'hanja')+'">'+esc(reverse?w.meaning+' '+w.sound:w.char)+'</div></div>';
+   if(typing){
+     body+='<form id="answer-form"><div class="answer-form"><div class="field"><label for="meaning">뜻</label><input id="meaning" maxlength="100" placeholder="예: 배울" autocomplete="off" required></div><div class="field"><label for="sound">음</label><input id="sound" maxlength="30" placeholder="예: 학" autocomplete="off" required></div></div><div class="quiz-actions">'+button(mock?'답안 제출':'채점하기','checkTyping','full','type="submit"')+'</div></form>';
+   }else{
+     body+='<div class="choicegrid '+(reverse?'hanja-choices':'')+'">'+q.options.map((o,i)=>'<button class="choice '+(reverse?'bigchoice':'')+'" data-action="choice" data-id="'+esc(o.id)+'"><span class="num">'+(i+1)+'</span><span class="'+(reverse?'hanja':'')+'">'+esc(reverse?o.char:o.meaning+' '+o.sound)+'</span></button>').join('')+'</div>';
+   }
+   body+='<div class="answer-note" id="answer-note"></div><div class="quiz-actions" id="next-area" hidden>'+button(session.idx===session.questions.length-1?'결과 확인':'다음 문제 →','nextQuestion','full')+'</div>';
+ }
+ page('quiz','<div class="screen"><div class="topline"><h2>'+esc(modeName(session.mode))+'</h2><button class="close" data-action="quit">시험 종료</button></div><div class="quizhead"><div class="meter"><i style="width:'+percent(session.idx+1,session.questions.length)+'%"></i></div><span>'+(session.idx+1)+' / '+session.questions.length+'</span></div><div class="panel">'+body+'</div>'+(mock?'<p class="mini" style="margin-top:10px">실전 모의고사는 마지막 문제를 풀고 나서 정답을 확인합니다.</p>':'')+'</div>');
+ if(wr)setupCanvas();if(typing)document.getElementById('answer-form').addEventListener('submit',e=>{e.preventDefault();checkTyping();});
+}
+let canvasStates=[];
+function setupCanvas(){
+ canvasStates=[...document.querySelectorAll('canvas[data-canvas]')].map(canvas=>{
+   const ctx=canvas.getContext('2d'),state={canvas,ctx,drawn:false,active:false,last:null};
+   const rect=canvas.getBoundingClientRect(),dpr=Math.min(3,window.devicePixelRatio||1);
+   canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);ctx.scale(dpr,dpr);ctx.lineWidth=4.5;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#24382e';ctx.fillStyle='#24382e';
+   function pos(e){const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*rect.width/r.width,y:(e.clientY-r.top)*rect.height/r.height};}
+   canvas.addEventListener('pointerdown',e=>{if(session.revealed||state.active)return;e.preventDefault();state.active=true;state.pointer=e.pointerId;state.drawn=true;state.last=pos(e);canvas.setPointerCapture(e.pointerId);ctx.beginPath();ctx.arc(state.last.x,state.last.y,ctx.lineWidth/2,0,Math.PI*2);ctx.fill();});
+   canvas.addEventListener('pointermove',e=>{if(!state.active||e.pointerId!==state.pointer)return;const p=pos(e);ctx.beginPath();ctx.moveTo(state.last.x,state.last.y);ctx.lineTo(p.x,p.y);ctx.stroke();state.last=p;});
+   ['pointerup','pointercancel','lostpointercapture'].forEach(name=>canvas.addEventListener(name,e=>{if(e.pointerId===state.pointer)state.active=false;}));
+   return state;
+ });
+}
+function clearWriting(){if(session.revealed)return;canvasStates.forEach(s=>{s.ctx.save();s.ctx.setTransform(1,0,0,1,0,0);s.ctx.clearRect(0,0,s.canvas.width,s.canvas.height);s.ctx.restore();s.drawn=false;});}
+function guide(){if(session.revealed)return;const nodes=document.querySelectorAll('.guide-char');nodes.forEach(n=>n.hidden=!n.hidden);}
+function revealWriting(){
+ if(session.revealed)return;
+ if(!canvasStates.every(s=>s.drawn)){document.getElementById('write-warning').hidden=false;return;}
+ session.revealed=true;document.getElementById('write-warning').hidden=true;document.getElementById('write-reveal').hidden=false;document.getElementById('write-check').hidden=true;document.querySelectorAll('.guide-char').forEach(n=>n.hidden=true);
+ document.querySelectorAll('[data-action="clearWriting"],[data-action="guide"]').forEach(b=>b.disabled=true);
+}
+function choose(id){
+ if(session.checked)return;
+ const q=question();if(!q.options.some(o=>o.id===id))return;
+ let option=q.options.find(o=>o.id===id);
+ const correct=id===q.w.id,mock=session.mode==='mock';
+ session.answers.push({id:q.w.id,kind:q.kind,choiceId:id,correct,label:q.kind==='choiceHanja'?option.char:option.meaning+' '+option.sound});
+ session.checked=true;
+ document.querySelectorAll('[data-action="choice"]').forEach(b=>{b.disabled=true;if(b.dataset.id===id)b.classList.add(mock?'selected':correct?'good':'bad');if(!mock&&b.dataset.id===q.w.id)b.classList.add('good');});
+ showFeedback(correct,q.w);
+}
+function checkTyping(){
+ if(session.checked)return;
+ const a=document.getElementById('meaning'),b=document.getElementById('sound');
+ if(!a.value.trim()||!b.value.trim()){document.getElementById('answer-form').reportValidity();return;}
+ const q=question(),w=q.w,correct=accept(a.value,w.meaning,w.meanAlt)&&accept(b.value,w.sound,w.soundAlt);
+ session.answers.push({id:w.id,kind:'typing',meaning:a.value.trim(),sound:b.value.trim(),correct,label:a.value.trim()+' / '+b.value.trim()});session.checked=true;
+ a.disabled=true;b.disabled=true;document.querySelector('[data-action="checkTyping"]').disabled=true;
+ showFeedback(correct,w);
+}
+function showFeedback(correct,w){
+ if(session.mode==='mock')document.getElementById('answer-note').innerHTML='<div class="info">답안이 제출되었어요.</div>';
+ else document.getElementById('answer-note').innerHTML='<div class="'+(correct?'correct':'incorrect')+'">'+(correct?'정답이에요!':'정답은 '+esc(w.char+' · '+w.meaning+' '+w.sound)+'입니다.')+'</div>';
+ document.getElementById('next-area').hidden=false;
+}
+function markWriting(ok){
+ if(!session.revealed||session.checked)return;
+ session.answers.push({id:question().w.id,kind:'writing',selfCorrect:ok,correct:ok,label:ok?'잘 썼어요':'다시 연습'});session.checked=true;nextQuestion();
+}
+function nextQuestion(){
+ if(!session.checked)return;
+ if(session.idx+1>=session.questions.length){finish();return;}
+ session.idx++;session.checked=false;session.revealed=false;quizPage();
+}
+function finish(){
+ if(session.saved||saving)return;
+ const payload={id:session.id,mode:session.mode,answers:session.answers.map(({id,kind,choiceId,meaning,sound,selfCorrect})=>({id,kind,...(kind==='writing'?{selfCorrect}:kind==='typing'?{meaning,sound}:{choiceId})}))};
+ session.payload=payload;inMemoryPending=payload;setStore(pendingKey(),JSON.stringify(payload));resultPage();save(payload,true);
+}
+async function save(payload,onResult){
+ if(saving)return;saving=true;
+ if(onResult)resultPage();
+ try{const r=await rpc('submitAttempt',profile,payload);stats=r.stats;inMemoryPending=null;delStore(pendingKey());
+   if(onResult&&session?.id===payload.id){session.saved=true;session.serverCorrect=r.correct;session.saveMessage='스프레드시트에 저장했어요.';}
+   else if(!onResult)alert('학습 기록을 저장했어요.');
+ }catch(e){if(onResult&&session)session.saveMessage='저장 실패: '+e.message;else alert('저장하지 못했어요: '+e.message);}
+ finally{saving=false;if(onResult&&view==='result')resultPage();else if(!onResult)home();}
+}
+function resultPage(){
+ const s=session,total=s.answers.length,correct=s.serverCorrect??s.answers.filter(a=>a.correct).length,wr=s.mode==='writing',score=percent(correct,total);
+ const rows=s.answers.map((a,i)=>{const w=s.questions[i].w;return '<div class="resultrow"><span class="hanja">'+esc(w.char)+'</span><div><b>'+esc(w.meaning+' '+w.sound)+'</b><p class="mini">'+esc(a.label)+'</p></div><span class="mark '+(a.correct?'ok':'no')+'">'+(a.correct?'○':'×')+'</span></div>';}).join('');
+ page('result','<div class="screen"><div class="panel"><div class="resulttop"><h2>'+esc(modeName(s.mode))+' 완료!</h2><div class="score">'+score+'점</div><p><b>'+correct+' / '+total+'</b> '+(wr?'자기 채점':'정답')+'</p><p class="muted" style="margin-top:8px">'+(wr?'직접 비교해서 매긴 점수입니다.':'한 번 더 복습하면 더 잘 기억할 수 있어요!')+'</p></div><div class="'+(s.saved?'info':saving?'info':'warning')+'">'+esc(s.saved?s.saveMessage:saving?'학습 기록 저장 중…':s.saveMessage||'저장 준비 중…')+'</div>'+(!s.saved&&!saving&&s.saveMessage?'<div class="quiz-actions">'+button('저장 다시 시도','saveAgain','full')+'</div>':'')+'<div class="buttons quiz-actions">'+button('홈으로','home','secondary',saving?'disabled':'')+button('틀린 문제 다시 풀기','retryWrong','',saving||!s.saved||correct===total?'disabled':'')+'</div></div><section class="section"><h2 style="margin-bottom:11px">문제별 결과</h2><div class="resultlist">'+rows+'</div></section></div>');
+}
+function statsPage(){
+ if(!ready)return;
+ const c=counts(),wrong=wrongWords();
+ const rows=words.map(w=>{const t=stats.words[w.id]||{},count=t.attempts||0,self=t.selfAttempts||0;
+ return '<div class="resultrow"><span class="hanja">'+esc(w.char)+'</span><div><b>'+esc(w.meaning+' '+w.sound)+'</b><p class="mini">'+(count?'시험 '+t.correct+'/'+count+' · 정답률 '+percent(t.correct,count)+'%':'시험 미응시')+(self?' · 쓰기 '+t.selfCorrect+'/'+self:'')+'</p></div><span class="tag '+(t.lastCorrect===false||t.lastSelfCorrect===false?'wrong':'')+'">'+(t.lastCorrect===false||t.lastSelfCorrect===false?'오답':count||self?'학습':'미학습')+'</span></div>';}).join('');
+ const history=stats.history.map(h=>'<div class="recordrow"><div><b>'+esc(modeName(h.mode))+'</b><p class="mini">'+esc(new Date(h.date).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}))+' · '+h.correct+'/'+h.total+'자</p></div><b>'+percent(h.correct,h.total)+'점</b></div>').join('');
+ page('stats','<div class="section-title"><h1>나의 학습 기록</h1>'+button('새로고침','refresh','secondary')+'</div><div class="stats-grid"><div class="stat"><span class="muted">정답률(시험)</span><div class="big">'+percent(c.correct,c.total)+'%</div></div><div class="stat"><span class="muted">최근 정답</span><div class="big">'+c.good+'자</div></div><div class="stat"><span class="muted">오답</span><div class="big">'+c.wrong+'자</div></div></div><div class="section panel"><div class="section-title"><h2>오답 노트</h2>'+button('오답 재시험','wrongScope','secondary',wrong.length?'':'disabled')+'</div>'+(wrong.length?'<div class="wordgrid">'+wrong.map(w=>'<div class="wordtile"><div class="hanja">'+esc(w.char)+'</div><div class="meaning">'+esc(w.meaning+' '+w.sound)+'</div></div>').join('')+'</div>':'<p class="muted">아직 오답이 없어요.</p>')+'</div><div class="section panel"><h2 style="margin-bottom:8px">최근 학습</h2>'+(history||'<p class="muted">시험을 완료하면 기록이 나타나요.</p>')+'</div><div class="section"><h2 style="margin-bottom:10px">한자별 기록</h2><p class="muted" style="margin-bottom:10px">마지막 자동 채점 또는 자기 채점이 틀리면 오답 노트에 표시합니다.</p><div class="resultlist">'+rows+'</div></div>');
+}
+function settings(){
+ page('settings','<div class="settings"><h1 style="margin-bottom:16px">설정</h1><div class="panel stacked"><h2>나의 학습 코드</h2><p class="muted">스마트폰·태블릿·PC에서 동일한 코드로 연결하면 같은 학습 기록을 볼 수 있어요. 코드를 다른 사람에게 공개하지 마세요.</p><div class="profile-code" id="profile-code">'+esc(profile)+'</div>'+button('학습 코드 복사','copyProfile','secondary')+'<div class="field"><label for="new-profile">다른 기기의 학습 코드</label><input id="new-profile" placeholder="32자리 코드 붙여넣기" maxlength="32" autocomplete="off" spellcheck="false"></div>'+button('이 코드로 연결','switchProfile')+'<p class="mini">코드는 이 브라우저에 저장됩니다. 브라우저 데이터를 지우기 전에 복사해 두세요. 계정 비밀번호와는 별개입니다.</p></div><div class="section panel stacked"><h2>새 학습자</h2><p class="muted">새 코드를 만들면 별도의 학습 기록이 시작됩니다. 기존 기록은 이전 코드로 다시 연결할 수 있어요.</p>'+button('새 학습 코드 만들기','newProfile','secondary')+'</div></div>');
+}
+function switchProfile(p){
+ if(pending()){alert('저장되지 않은 기록을 먼저 저장해 주세요.');return;}
+ if(!/^[a-f0-9]{32}$/.test(p)){alert('32자리 학습 코드를 확인해 주세요.');return;}
+ profile=p;setStore('hanja.profile',profile);range='all';session=null;load();
+}
+function navigation(action){
+ if(saving){alert('학습 기록을 저장하고 있어요. 잠시만 기다려 주세요.');return false;}
+ if(view==='quiz'&&!confirm('진행 중인 시험을 종료할까요? 완료하지 않은 기록은 저장되지 않아요.'))return false;
+ if(action==='home'){home();return true;}
+ if(action==='stats'){statsPage();return true;}
+ if(action==='settings'){settings();return true;}
+ return false;
+}
+document.addEventListener('click',async e=>{
+ const el=e.target.closest('[data-action]');if(!el||el.disabled)return;
+ const a=el.dataset.action;
+ if(['home','stats','settings'].includes(a)){navigation(a);return;}
+ switch(a){
+ case 'load':load();break;
+ case 'range':range=el.dataset.value;home();break;
+ case 'start':start(el.dataset.mode);break;
+ case 'flip':flash.flipped=!flash.flipped;flashPage();break;
+ case 'flashPrev':if(flash.idx>0){flash.idx--;flash.flipped=false;flashPage();}break;
+ case 'flashNext':if(flash.idx+1>=flash.words.length){home();}else{flash.idx++;flash.flipped=false;flashPage();}break;
+ case 'quit':navigation('home');break;
+ case 'choice':choose(el.dataset.id);break;
+ case 'checkTyping':e.preventDefault();if(document.getElementById('answer-form').reportValidity())checkTyping();break;
+ case 'nextQuestion':nextQuestion();break;
+ case 'clearWriting':clearWriting();break;
+ case 'guide':guide();break;
+ case 'revealWriting':revealWriting();break;
+ case 'writeWrong':markWriting(false);break;
+ case 'writeRight':markWriting(true);break;
+ case 'saveAgain':save(session.payload,true);break;
+ case 'retry':{const p=pending();if(p)save(p,false);break;}
+ case 'retryWrong':{const ids=new Set(session.answers.filter(x=>!x.correct).map(x=>x.id));start(session.mode,words.filter(w=>ids.has(w.id)));break;}
+ case 'wrongScope':range='wrong';home();break;
+ case 'refresh':try{const d=await rpc('getAppData',profile);words=d.words;stats=d.stats;statsPage();}catch(err){alert(err.message);}break;
+ case 'copyProfile':try{await navigator.clipboard.writeText(profile);alert('학습 코드를 복사했어요.');}catch{const s=getSelection(),r=document.createRange();r.selectNodeContents(document.getElementById('profile-code'));s.removeAllRanges();s.addRange(r);alert('코드를 선택했어요. 길게 눌러 복사해 주세요.');}break;
+ case 'switchProfile':switchProfile(document.getElementById('new-profile').value.trim().toLowerCase());break;
+ case 'newProfile':if(confirm('기존 학습 코드를 따로 보관했나요? 새 코드를 만들면 이전 기록과 분리됩니다.'))switchProfile(randomId());break;
+ }
+});
+document.addEventListener('change',e=>{if(e.target.id==='random')random=e.target.checked;});
+load();
+</script>
+</body>
+</html>
