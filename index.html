@@ -18,6 +18,38 @@ main{max-width:1030px;margin:auto;padding:26px 22px 45px}.panel{background:var(-
 .stroke-preview{max-width:252px;margin:0 auto 12px;aspect-ratio:1;position:relative;background:linear-gradient(90deg,transparent calc(50% - .5px),#d6ded4 50%,transparent calc(50% + .5px)),linear-gradient(transparent calc(50% - .5px),#d6ded4 50%,transparent calc(50% + .5px)),#fff;border:1px solid #bccbbd;border-radius:12px;overflow:hidden}
 .stroke-preview canvas{display:block;width:100%;height:100%}.stroke-controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}.stroke-controls .btn{font-size:14px;padding:8px 5px;min-height:44px}
 .stroke-source{margin-top:10px;line-height:1.45}.stroke-status{font-size:14px;font-weight:750;color:var(--green);white-space:nowrap}.stroke-msg{padding:10px;text-align:center;margin-bottom:8px}
+.hero .book-open{display:flex;align-items:center;gap:14px;background:#fff;color:var(--green);border:0;border-radius:12px;padding:10px 16px;font-weight:800;margin-top:17px;min-height:44px}
+.book-filter{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.book-filter input{min-width:0;width:100%;flex:1 1 220px;background:#fff;color:var(--ink);padding:11px 14px;border:1px solid #a4b9ae;border-radius:12px}
+.book-filter .chiprow{gap:5px}
+.book-filter .chip{padding:10px 12px}
+.book-list{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
+.book-list .wordtile{padding:10px 1px}
+.book-list .meaning{font-size:13px;margin-top:5px;letter-spacing:-.04em}
+.book-list .hanja{font-size:38px}
+button.wordtile:focus-visible{border-color:var(--green);background:#edf5ef}
+@media(hover:hover){button.wordtile:hover{border-color:var(--green);background:#edf5ef}}
+.book .topline{margin-bottom:12px}
+.book .stroke-coach{padding:18px;background:white;box-shadow:var(--shadow);border-radius:20px}
+.book .stroke-preview{max-width:min(320px,40vh);background-color:#fcfdfb}
+.book .stroke-coach-head{font-size:21px;letter-spacing:-.03em}
+.book .stroke-status{font-size:16px;color:#a34b1b}
+.book-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 14px}
+.book-tools select,.book-tools button{border:1px solid var(--line);background:white;padding:8px 10px;border-radius:10px;color:var(--green);min-height:42px;font-size:14px;font-weight:700}
+.book-tools select{margin-left:6px}
+.book-tools label{font-size:14px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(61px,1fr));gap:7px;margin:10px 0 16px}
+.steps button{background:#f8faf7;border:1px solid var(--line);color:var(--green);border-radius:10px;padding:4px 0;font-size:13px;font-weight:700}
+.steps button[aria-pressed=true]{background:#fff2e5;border-color:#bb602b;color:#9e4413;box-shadow:inset 0 0 0 1px #bb602b}
+.steps canvas{display:block;width:100%;max-width:68px;margin:auto}
+.book-nav{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-bottom:14px}
+.book-nav button{padding:7px 12px;min-height:42px}
+.book-nav b{font-size:14px;font-variant-numeric:tabular-nums}
+.book .stroke-source a{color:var(--green)}
+.book .stroke-source{font-size:12px}
+@media(max-width:870px){.book-list{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:540px){.book-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.book-list .hanja{font-size:34px}.book .stroke-coach{padding:13px}.book-filter .chip{font-size:13px;padding:9px 7px;flex:1;white-space:nowrap}.book-filter .chiprow{width:100%}.book .stroke-controls .btn{font-size:13px;padding:8px 1px}.book .stroke-controls{grid-template-columns:1fr 1.15fr 1fr;gap:5px}.book .stroke-coach-head{font-size:19px}.steps{grid-template-columns:repeat(auto-fit,minmax(52px,1fr))}}
+@media(max-width:355px){.book-list{grid-template-columns:repeat(3,minmax(0,1fr))}.book-nav button{padding:6px}.book-filter .chip{padding:8px 4px}}
 </style>
 </head>
 <body>
@@ -99,7 +131,7 @@ function monitorSnapshot(){
  let mode='',wordId='',index=0,total=0,checked=false,trace=[];
  if(view==='quiz'&&session){mode=session.mode;wordId=question()?.w.id||'';index=session.idx+1;total=session.questions.length;checked=session.checked||session.revealed;if(mode==='writing')trace=canvasStates.map(s=>s.strokes);}
  if(view==='flash'&&flash){mode='flash';wordId=flash.words[flash.idx]?.id||'';index=flash.idx+1;total=flash.words.length;checked=flash.flipped;}
- if(view==='learn'){mode='learn';total=scope().length;}
+ if(view==='learn'){mode='learn';total=scope().length;if(document.getElementById('book-tiles')||app.querySelector('.book')){total=book.list.length;wordId=book.list[book.idx]?.id||'';index=book.idx+1;}}
  if(view==='result'&&session){mode=session.mode;index=session.questions.length;total=index;checked=true;}
  if(mode==='writing'&&view==='quiz'&&trace.length!==2)trace=[[],[]];
  return {view,mode,wordId,index,total,checked,trace};
@@ -137,7 +169,7 @@ function counts(){const tried=words.filter(w=>stats.words[w.id]?.attempts>0); co
 async function load(){
  if(revoked)return;const token=++loadToken;ready=false;
  page('loading','<div class="loader"><div class="spinner"></div><p>한자 목록을 불러오고 있어요.</p></div>');
- try{if(!connectionOpened){await rpc('startConnection',profile);if(token!==loadToken||revoked)return;connectionOpened=true;lastMonitorAt=Date.now();}const data=await rpc('getAppData',profile);if(token!==loadToken||revoked)return;words=data.words;stats=data.stats;ready=true;home();}
+ try{if(!connectionOpened){await rpc('startConnection',profile);if(token!==loadToken||revoked)return;connectionOpened=true;lastMonitorAt=Date.now();}const data=await rpc('getAppData',profile);if(token!==loadToken||revoked)return;words=data.words;stats=data.stats;ready=true;if(new URLSearchParams(location.search).get('mode')==='strokes')bookList(true);else home();}
  catch(e){if(token!==loadToken||revoked)return;page('loading','<div class="panel stacked"><h2>연결할 수 없어요</h2><p class="error">'+esc(e.message)+'</p>'+button('다시 연결','load')+'</div>');}
 }
 function home(){
@@ -145,15 +177,64 @@ function home(){
  const c=counts(),ws=scope(),hasPending=pending();
  const chips=[['all','전체 '+words.length+'자'],...stages().map(s=>[s,s+'단계']),['wrong','오답 '+c.wrong+'자']];
  const cards=Object.entries(modeInfo).map(([id,[icon,title,desc]])=>'<button class="mode '+(id==='mock'?'primary':'')+'" data-action="start" data-mode="'+id+'" '+(!ws.length?'disabled':'')+'><span class="mode-mark">'+esc(icon)+'</span><strong>'+esc(title)+'</strong><span class="muted">'+esc(desc)+'</span></button>').join('');
- page('home','<div class="hero"><div><h1>한 글자씩<br>차근차근 익혀요.</h1><p class="muted">시험 범위에 맞춰 읽고, 쓰고, 확인해요.</p><div class="hero-progress"><div class="meter"><i style="width:'+percent(c.good,words.length)+'%"></i></div><span class="small">최근 정답 '+c.good+' / '+words.length+'자</span></div></div><div class="seal" aria-hidden="true">學習</div></div>'+
+ page('home','<div class="hero"><div><h1>한 글자씩<br>차근차근 익혀요.</h1><p class="muted">시험 범위에 맞춰 읽고, 쓰고, 확인해요.</p><div class="hero-progress"><div class="meter"><i style="width:'+percent(c.good,words.length)+'%"></i></div><span class="small">최근 정답 '+c.good+' / '+words.length+'자</span></div><button class="book-open" data-action="bookOpen">획순 보기 · '+words.length+'자 <span aria-hidden="true">→</span></button></div><div class="seal" aria-hidden="true">學習</div></div>'+
  (hasPending?'<div class="warning section">저장되지 않은 학습 기록이 있어요. '+button('저장 재시도','retry','secondary')+'</div>':'')+
  '<p class="mini" style="margin-top:10px">학습 진도와 쓰기 연습의 필기 좌표·시간은 관리자에게 표시됩니다. 화면 녹화는 하지 않습니다.</p>'+'<section class="section"><div class="section-title"><h2>오늘의 시험 범위</h2><label class="checkboxline"><input type="checkbox" id="random" '+(random?'checked':'')+'>무작위 순서</label></div><div class="panel range-panel"><div class="chiprow">'+chips.map(([value,label])=>'<button class="chip '+(range===value?'active':'')+'" data-action="range" data-value="'+esc(value)+'">'+esc(label)+'</button>').join('')+'</div><div class="range-sub"><b>'+ws.length+'자 선택</b> <span class="range-hanja">'+esc(range==='all'?'':ws.map(w=>w.char).join(' '))+'</span></div></div></section>'+
  '<section class="section"><div class="section-title"><h2>어떻게 공부할까요?</h2></div><div class="grid">'+cards+'</div></section>'+
  '<section class="section"><div class="section-title"><h2>나의 학습 현황</h2><button class="close" data-action="stats">기록 보기 →</button></div><div class="stats-grid"><div class="stat"><span class="muted">자동 채점 정답률</span><div class="big">'+percent(c.correct,c.total)+'%</div></div><div class="stat"><span class="muted">응시·쓰기 한자</span><div class="big">'+c.seen+'자</div></div><div class="stat"><span class="muted">오답 한자</span><div class="big">'+c.wrong+'자</div></div></div></section>');
 }
+let book={stage:'',query:'',list:[],idx:-1,scroll:0,fromLearn:false};
+let strokeSpeed=1,localStrokeData;
+function loadBundle(){
+ if(!localStrokeData)localStrokeData=(async()=>{
+   const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),4500);
+   try{
+     const res=await fetch('./strokes-50-v1.json',{signal:ctl.signal,credentials:'omit'});
+     if(!res.ok)throw Error();
+     return (await res.json()).characters;
+   }finally{clearTimeout(timer);}
+ })().catch(()=>{localStrokeData=null;return null});
+ return localStrokeData;
+}
+function bookList(reset=false){
+ if(!ready||revoked)return;
+ if(reset){book.query='';book.stage='';book.scroll=0;}
+ book.idx=-1;book.fromLearn=false;
+ const filters=['',...stages()].map(s=>'<button data-action="bookStage" data-stage="'+esc(s)+'" aria-pressed="'+(book.stage===s)+'" class="chip '+(book.stage===s?'active':'')+'">'+(s?esc(s)+'단계':'전체')+'</button>').join('');
+ page('learn','<section><div class="topline"><h2>획순 보기 <span class="muted" id="book-count"></span></h2>'+button('홈으로','home','secondary')+'</div><div class="book-filter"><input type="search" aria-label="한자, 뜻, 음 검색" id="book-find" value="'+esc(book.query)+'" placeholder="한자, 뜻, 음으로 찾기" autocomplete="off"><div class="chiprow">'+filters+'</div></div><div id="book-tiles" class="book-list"></div><p class="muted" id="book-empty" hidden>일치하는 한자가 없어요. '+button('전체 보기','bookOpen','ghost')+'</p></section>');
+ renderTiles();loadBundle();window.scrollTo(0,book.scroll);
+}
+function renderTiles(){
+ const term=normal(book.query);
+ book.list=words.filter(w=>(!book.stage||w.stage===book.stage)&&normal(w.char+w.meaning+w.sound).includes(term));
+ document.getElementById('book-count').textContent=book.list.length+'자';
+ document.getElementById('book-empty').hidden=book.list.length>0;
+ document.getElementById('book-tiles').innerHTML=book.list.map((w,i)=>'<button class="wordtile" data-action="bookChar" data-index="'+i+'"><div class="hanja">'+esc(w.char)+'</div><div class="meaning">'+esc(w.meaning+' '+w.sound)+'</div></button>').join('');
+}
+document.addEventListener('input',e=>{if(e.target.id==='book-find'&&!revoked){book.query=e.target.value;renderTiles();}});
+function bookDetail(i){
+ const w=book.list[i];if(!ready||revoked||!w)return;
+ book.idx=i;
+ const nav=button('← 이전 글자','bookPrev','secondary',!i?'disabled':'')+'<b>'+ (i+1)+' / '+book.list.length+'자</b>'+button('다음 글자 →','bookNext','secondary',i===book.list.length-1?'disabled':'');
+ page('learn','<div class="screen book"><div class="topline"><h2>획순 보기</h2><button class="close" data-action="bookBack">목록으로</button></div><div class="book-nav">'+nav+'</div>'+strokeCoachMarkup(true)+button('이 글자 쓰기 연습','bookWrite','full')+'</div>');
+ const host=document.getElementById('stroke-coach');
+ host.querySelector('strong').textContent=w.char+'  '+w.meaning+' '+w.sound;
+ loadCoach(host,w.char,true);
+}
+function buildSteps(st){
+ const steps=st.host.querySelector('.steps');
+ steps.replaceChildren();
+ for(let i=1;i<=st.data.paths.length;i++){
+   const b=document.createElement('button'),cv=document.createElement('canvas');
+   b.dataset.action='singleStroke';b.dataset.index=i;b.setAttribute('aria-label',i+'획만 다시 보기');
+   cv.width=cv.height=160;cv.setAttribute('aria-hidden','true');b.append(cv,document.createTextNode(i+'획'));steps.append(b);
+   drawGlyph(cv,st.data,i,1);
+ }
+}
+
 function learn(){
  const ws=scope();
- page('learn','<div class="section-title"><h2>한자 익히기 · '+ws.length+'자</h2>'+button('돌아가기','home','secondary')+'</div><div class="wordgrid">'+ws.map(w=>'<div class="wordtile"><div class="hanja">'+esc(w.char)+'</div><div class="meaning">'+esc(w.meaning+' '+w.sound)+'</div><span class="mini">'+esc(w.stage)+'단계</span></div>').join('')+'</div><div class="section">'+button('암기 카드 시작','start','full','data-mode="flash"')+'</div>');
+ page('learn','<div class="section-title"><h2>한자 익히기 · '+ws.length+'자</h2>'+button('돌아가기','home','secondary')+'</div><div class="wordgrid">'+ws.map((w,i)=>'<button class="wordtile" data-action="learnChar" data-index="'+i+'"><div class="hanja">'+esc(w.char)+'</div><div class="meaning">'+esc(w.meaning+' '+w.sound)+'</div><span class="mini">'+esc(w.stage)+'단계 · 획순 보기</span></button>').join('')+'</div><div class="section">'+button('암기 카드 시작','start','full','data-mode="flash"')+'</div>');
 }
 function start(mode,selected=null){
  if(!ready)return;
@@ -202,12 +283,13 @@ const strokeDataBase=[
  'https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/',
  'https://unpkg.com/hanzi-writer-data@2.0.1/'
 ];
-function strokeCoachMarkup(){
- return '<button class="btn secondary stroke-toggle" data-action="strokeToggle" aria-expanded="false" aria-controls="stroke-coach"><span>획순 보기</span><span aria-hidden="true">＋</span></button>'+
- '<section id="stroke-coach" class="stroke-coach" aria-label="획순 연습" hidden><div class="stroke-coach-head"><strong>한 획씩 따라가요</strong><span id="stroke-status" class="stroke-status" aria-live="polite"></span></div>'+
+function strokeCoachMarkup(isBook=false){
+ return (isBook?'':'<button class="btn secondary stroke-toggle" data-action="strokeToggle" aria-expanded="false" aria-controls="stroke-coach"><span>획순 보기</span><span aria-hidden="true">＋</span></button>')+
+ '<section id="stroke-coach" class="stroke-coach" aria-label="획순 연습" '+(isBook?'':'hidden')+'><div class="stroke-coach-head"><strong>한 획씩 따라가요</strong><span id="stroke-status" class="stroke-status" aria-live="polite"></span></div>'+
  '<p id="stroke-msg" class="muted stroke-msg" role="status">획순을 불러오는 중이에요.</p><div id="stroke-preview" hidden><div class="stroke-preview"><canvas id="stroke-canvas" width="600" height="600" role="img" aria-label="획순 애니메이션"></canvas></div>'+
- '<div class="stroke-controls">'+button('← 이전 획','strokePrev','secondary')+button('▶ 재생','strokePlay')+button('다음 획 →','strokeNext','secondary')+'</div></div>'+
- '<p class="mini stroke-source">획순 자료: <a href="https://github.com/chanind/hanzi-writer-data" target="_blank" rel="noopener noreferrer">Hanzi Writer Data</a> (Arphic Public License). 중국 한자 기준으로 일부 한국식 획순·자형과 다를 수 있어요.</p></section>';
+ '<div class="stroke-controls">'+button('← 이전 획','strokePrev','secondary')+button('▶ 재생','strokePlay')+button('다음 획 →','strokeNext','secondary')+'</div>'+
+ (isBook?'<div class="book-tools"><label>속도<select id="stroke-speed">'+[0.5,0.75,1,1.5].map(x=>'<option value="'+x+'" '+(strokeSpeed===x?'selected':'')+'>'+x+'배</option>').join('')+'</select></label><button data-action="strokeRestart">↻ 처음부터</button></div><p class="muted">한 획만 다시 보려면 아래 그림을 눌러 보세요.</p><div class="steps"></div>':'')+'</div>'+
+ '<p class="mini stroke-source">획순 자료 · <a href="https://github.com/chanind/hanzi-writer-data" target="_blank" rel="noopener noreferrer">Hanzi Writer Data</a> (Arphic Public License). 중국 한자 기준으로 일부 한국식 획순·자형과 다를 수 있어요.</p></section>';
 }
 function strokeIsLive(st){return strokeState===st&&st.host.isConnected&&!st.host.hidden;}
 function strokeCancel(st){if(!st)return;st.run++;if(st.raf)cancelAnimationFrame(st.raf);st.raf=0;st.playing=false;}
@@ -222,8 +304,11 @@ function validateStrokeData(d){
  return {paths,lines};
 }
 async function fetchStrokeData(char){
+ char=char.normalize('NFC');
  if(strokeCache.has(char))return strokeCache.get(char);
  const promise=(async()=>{
+   const bundle=await loadBundle();
+   if(bundle?.[char]){try{return validateStrokeData(bundle[char]);}catch{}}
    for(const base of strokeDataBase){
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
     try {
@@ -239,7 +324,10 @@ async function fetchStrokeData(char){
 }
 function strokeDraw(st,step=st.step,fraction=1){
  if(!strokeIsLive(st)||!st.data)return;
- const {canvas,data}=st,ctx=canvas.getContext('2d'),scale=canvas.width/1164,pad=70*scale;
+ drawGlyph(st.canvas,st.data,step,fraction);
+}
+function drawGlyph(canvas,data,step,fraction){
+ const ctx=canvas.getContext('2d'),scale=canvas.width/1164,pad=70*scale;
  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);
  ctx.setTransform(scale,0,0,-scale,pad,pad+900*scale);
  for(const path of data.paths){ctx.fillStyle='#e1e9df';ctx.fill(path);}
@@ -248,10 +336,12 @@ function strokeDraw(st,step=st.step,fraction=1){
   if(i!==step-1||fraction===1){ctx.fill(data.paths[i]);continue;}
   if(fraction<=0)continue;
   ctx.save();ctx.clip(data.paths[i]);ctx.strokeStyle='#b85e2c';ctx.lineWidth=220;ctx.lineCap='round';ctx.lineJoin='round';
-  const line=data.lines[i];let remaining=line.length*fraction;
+  const line=data.lines[i];let remaining=line.length*fraction,tip=line.points[0];
   ctx.beginPath();ctx.moveTo(...line.points[0]);
-  for(const seg of line.segments){if(seg.len===0)continue;const f=Math.min(1,remaining/seg.len);ctx.lineTo(seg.a[0]+(seg.b[0]-seg.a[0])*f,seg.a[1]+(seg.b[1]-seg.a[1])*f);remaining-=seg.len;if(remaining<=0)break;}
+  for(const seg of line.segments){if(seg.len===0)continue;const f=Math.min(1,remaining/seg.len);tip=[seg.a[0]+(seg.b[0]-seg.a[0])*f,seg.a[1]+(seg.b[1]-seg.a[1])*f];ctx.lineTo(...tip);remaining-=seg.len;if(remaining<=0)break;}
   ctx.stroke();ctx.restore();
+
+  ctx.beginPath();ctx.arc(tip[0],tip[1],18,0,Math.PI*2);ctx.fillStyle='#8b390f';ctx.fill();ctx.lineWidth=6;ctx.strokeStyle='#fff';ctx.stroke();
  }
 }
 function strokeControls(st){
@@ -261,42 +351,66 @@ function strokeControls(st){
  st.canvas.setAttribute('aria-label','총 '+total+'획 중 '+st.step+'획 표시');
  st.host.querySelector('[data-action="strokePrev"]').disabled=st.step===0;
  st.host.querySelector('[data-action="strokeNext"]').disabled=st.step===total;
- st.host.querySelector('[data-action="strokePlay"]').textContent=st.playing?'⏸ 정지':st.step===total?'↻ 다시 재생':'▶ 재생';
+ st.host.querySelector('[data-action="strokePlay"]').textContent=st.playing?'Ⅱ 일시정지':st.paused?'▶ 이어 보기':st.step===total?'↻ 다시 재생':st.step?'▶ 이어 보기':'▶ 재생';
+ if(st.book)st.host.querySelectorAll('.steps button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.index)===st.step)));
 }
-async function strokeToggle(el){
+function strokeToggle(el){
  const host=document.getElementById('stroke-coach');
  if(!host)return;
- if(!host.hidden){host.hidden=true;el.setAttribute('aria-expanded','false');el.lastElementChild.textContent='＋';strokeCancel(strokeState);return;}
+ if(!host.hidden){
+   if(strokeState?.playing)pauseStroke(strokeState);
+   host.hidden=true;el.setAttribute('aria-expanded','false');el.lastElementChild.textContent='＋';return;
+ }
  host.hidden=false;el.setAttribute('aria-expanded','true');el.lastElementChild.textContent='−';
- if(strokeState?.host===host&&strokeState.data){host.querySelector('#stroke-msg').hidden=true;host.querySelector('#stroke-preview').hidden=false;strokeDraw(strokeState);strokeControls(strokeState);return;}
+ if(strokeState?.host===host&&strokeState.data){host.querySelector('#stroke-msg').hidden=true;host.querySelector('#stroke-preview').hidden=false;strokeDraw(strokeState,strokeState.step,strokeState.fraction);strokeControls(strokeState);return;}
+ loadCoach(host,question().w.char,false);
+}
+async function loadCoach(host,char,isBook){
  strokeCancel(strokeState);
- const st=strokeState={host,canvas:host.querySelector('#stroke-canvas'),status:host.querySelector('#stroke-status'),step:0,data:null,playing:false,run:0,raf:0};
+ const st=strokeState={host,canvas:host.querySelector('#stroke-canvas'),status:host.querySelector('#stroke-status'),step:0,data:null,playing:false,run:0,raf:0,book:isBook,char,paused:false,fraction:1,elapsed:0};
  const msg=host.querySelector('#stroke-msg'),preview=host.querySelector('#stroke-preview');
  msg.hidden=false;msg.textContent='획순을 불러오는 중이에요.';preview.hidden=true;
  try{
-  st.data=await fetchStrokeData(question().w.char);
+  const data=await fetchStrokeData(char);
   if(!strokeIsLive(st))return;
-  msg.hidden=true;preview.hidden=false;strokeDraw(st);strokeControls(st);strokePlay();
- }catch(e){if(strokeIsLive(st))msg.textContent=e.message;}
+  st.data=data;
+  if(isBook)buildSteps(st);
+  msg.hidden=true;preview.hidden=false;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){strokeDraw(st);strokeControls(st);}
+  else strokePlay();
+ }catch(e){if(strokeIsLive(st)){st.data=null;preview.hidden=true;msg.hidden=false;msg.innerHTML=esc(e.message)+' '+button('다시 시도','strokeReload','secondary');}}
 }
 function strokeStep(delta){
  const st=strokeState;if(!st?.data||!strokeIsLive(st))return;
- strokeCancel(st);st.step=Math.max(0,Math.min(st.data.paths.length,st.step+delta));strokeDraw(st);strokeControls(st);
+ const target=Math.max(0,Math.min(st.data.paths.length,st.step+delta));
+ if(st.book&&target>0)return playRange(st,target,target);
+ strokeCancel(st);st.paused=false;st.fraction=1;st.step=target;strokeDraw(st);strokeControls(st);
 }
-function strokePlay(){
+function pauseStroke(st){strokeCancel(st);st.paused=true;strokeControls(st);}
+function strokePlay(restart=false){
  const st=strokeState;if(!st?.data||!strokeIsLive(st))return;
- if(st.playing){strokeCancel(st);strokeDraw(st);strokeControls(st);return;}
- strokeCancel(st);st.playing=true;st.step=0;const run=st.run,total=st.data.paths.length;
- let start=performance.now(),current=1;
- const duration=()=>Math.max(350,Math.min(850,250+st.data.lines[current-1].length*.48));
- st.step=current;strokeControls(st);
+ if(!restart&&st.playing)return pauseStroke(st);
+ if(!restart&&st.paused)return playRange(st,st.step,st.end,true);
+ const n=st.data.paths.length;
+ playRange(st,restart||st.step===n?1:st.step+1,n);
+}
+function playRange(st,first,end,resume=false){
+ if(!strokeIsLive(st)||!st.data||first<1||end>st.data.paths.length||first>end)return;
+ if(st.book&&st.host.getBoundingClientRect().top<document.querySelector('header').offsetHeight){
+   window.scrollBy(0,st.host.getBoundingClientRect().top-document.querySelector('header').offsetHeight-8);
+ }
+ strokeCancel(st);st.playing=true;st.paused=false;st.step=first;st.end=end;
+ if(!resume){st.elapsed=0;st.fraction=0;}
+ const run=st.run;let last=performance.now();
+ strokeDraw(st,st.step,st.fraction);strokeControls(st);
  function frame(now){
   if(!strokeIsLive(st)||st.run!==run)return;
-  const time=now-start,ms=duration();
-  strokeDraw(st,current,Math.min(1,time/ms));
-  if(time>=ms+180){
-   if(current===total){st.playing=false;st.raf=0;strokeControls(st);return;}
-   current++;st.step=current;start=now;strokeControls(st);
+  const ms=Math.max(450,Math.min(1150,330+st.data.lines[st.step-1].length*.65));
+  st.elapsed+=Math.min(80,Math.max(0,now-last))*(st.book?strokeSpeed:1);last=now;
+  st.fraction=Math.min(1,st.elapsed/ms);strokeDraw(st,st.step,st.fraction);
+  if(st.elapsed>=ms+240){
+   if(st.step===end){st.playing=false;st.raf=0;strokeControls(st);return;}
+   st.step++;st.elapsed=0;st.fraction=0;strokeControls(st);
   }
   st.raf=requestAnimationFrame(frame);
  }
@@ -446,6 +560,17 @@ document.addEventListener('click',async e=>{
  if(revoked&&a!=='reconnect')return;
  if(['home','stats','settings'].includes(a)){navigation(a);return;}
  switch(a){
+ case 'bookOpen':bookList(true);break;
+ case 'bookStage':book.stage=el.dataset.stage;book.scroll=0;bookList();break;
+ case 'learnChar':book.list=scope().slice();book.fromLearn=true;book.scroll=window.scrollY;bookDetail(Number(el.dataset.index));break;
+ case 'bookChar':book.scroll=window.scrollY;bookDetail(Number(el.dataset.index));break;
+ case 'bookPrev':bookDetail(book.idx-1);break;
+ case 'bookNext':bookDetail(book.idx+1);break;
+ case 'bookBack':if(book.fromLearn){learn();window.scrollTo(0,book.scroll);}else bookList();break;
+ case 'bookWrite':start('writing',[book.list[book.idx]]);break;
+ case 'strokeRestart':strokePlay(true);break;
+ case 'singleStroke':{const i=Number(el.dataset.index);playRange(strokeState,i,i);break;}
+ case 'strokeReload':loadCoach(strokeState.host,strokeState.char,strokeState.book);break;
  case 'load':load();break;
  case 'reconnect':reconnect();break;
  case 'range':range=el.dataset.value;home();break;
@@ -477,7 +602,7 @@ document.addEventListener('click',async e=>{
  case 'newProfile':if(confirm('기존 학습 코드를 따로 보관했나요? 새 코드를 만들면 이전 기록과 분리됩니다.'))switchProfile(randomId());break;
  }
 });
-document.addEventListener('change',e=>{if(e.target.id==='random')random=e.target.checked;});
+document.addEventListener('change',e=>{if(e.target.id==='stroke-speed')strokeSpeed=Number(e.target.value);if(e.target.id==='random')random=e.target.checked;});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)queueMonitor();});
 window.addEventListener('focus',queueMonitor);
 setInterval(monitorTick,4000);
@@ -485,3 +610,4 @@ load();
 </script>
 </body>
 </html>
+
